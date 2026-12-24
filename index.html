@@ -191,5 +191,55 @@ document.querySelector('main').style.zoom=touch&&w>500&&innerHeight>w?w/400:1};
 addEventListener('resize',fit);fit();
 })();
 </script>
+<style>
+.wallet{transition:box-shadow .6s}
+.wallet.broke{animation:flow 10s ease infinite,shake .35s 3}
+#say{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;padding:18px 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:1.15rem;font-weight:800;display:flex;gap:14px;align-items:center;z-index:9;transform:translateY(200%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.6,.5,1),visibility .45s}
+#say.on{transform:none;visibility:visible}
+#say i{font-style:normal;font-size:2.8rem}
+#say.on i{animation:pop .7s}
+</style>
+<div id="say" role="status"><i></i><span></span></div>
+<script>
+(()=>{
+const R={
+spend:[["💸","Another one? Your wallet filed a complaint."],["🤡","Financial advisor has left the chat."],["💀","Bro spends like he has a rich uncle. He does not."],["🫠","That money had dreams, you know."],["📉","Stonks. But the other way."],["🗿","Needed it? Be honest. No you didn't."]],
+big:[["🚨","THAT much?! Did you buy the whole shop?"],["😭","Half your dignity left with that payment."],["⚰️","Rest in peace, savings. Gone too soon."]],
+low:[["🥲","Dinner tonight: water and self-reflection."],["🪦","One more spend and you're paying in vibes."],["🐀","Broke arc unlocked. Cinema."]],
+neg:[["☠️","Negative balance. You're spending money from your next life."],["🏃","Minus?! Change your name and move cities."]],
+add:[["🤑","Money! Quick, hide it from yourself."],["💅","Rich for the next 7 minutes."],["👀","Who paid you? And did they know what you'd do with it?"],["📈","Stonks. Screenshot it, it won't last."],["🙏","A miracle. Don't celebrate by spending it."]]};
+const bal=()=>log.reduce((s,e)=>s+e.p,0);
+function ratio(){let t=0,top=0;for(const e of log){t+=e.p;top=Math.max(top,t)}return top?Math.max(0,Math.min(1,t/top)):null}
+const card=document.querySelector('.wallet');
+function paint(){
+  const r=ratio(),h=r===null?(log.length?0:145):Math.round(145*r);
+  card.style.background=`linear-gradient(135deg,hsl(${h} 80% 22%),hsl(${h} 75% 36%),hsl(${h} 80% 22%))`;
+  card.style.backgroundSize='300% 300%';
+  card.style.boxShadow=`0 16px 32px -12px hsl(${h} 80% 45%)`;
+}
+let n=log.length,timer,prev;
+const say=document.getElementById('say');
+function talk(list){
+  let c;do{c=list[Math.random()*list.length|0]}while(c===prev&&list.length>1);
+  prev=c;
+  say.classList.remove('on');void say.offsetWidth;
+  say.querySelector('i').textContent=c[0];say.querySelector('span').textContent=c[1];
+  say.classList.add('on');
+  clearTimeout(timer);timer=setTimeout(()=>say.classList.remove('on'),3500);
+}
+['minus','plus'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+  if(log.length<=n)return;
+  n=log.length;paint();
+  const spent=-log[n-1].p,b=bal();
+  if(spent<0){talk(R.add);return}
+  const r=ratio();
+  card.classList.remove('broke');void card.offsetWidth;
+  if(b<0||r<.25)card.classList.add('broke');
+  talk(b<0?R.neg:r<.25?R.low:spent>(b+spent)*.4?R.big:R.spend);
+}));
+document.getElementById('undo').addEventListener('click',()=>{n=log.length;paint();card.classList.remove('broke');talk([["⏪","Undo? If only real life worked like that."]])});
+paint();
+})();
+</script>
 </body>
 </html>
