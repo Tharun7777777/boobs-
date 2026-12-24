@@ -169,5 +169,27 @@ $('undo').addEventListener('click',()=>{last=log.length;face.textContent='😎'}
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<style>
+main{display:flex;flex-direction:column;padding:18px 16px}
+.wallet{padding:34px 24px 26px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:18px}
+.wallet h1{font-size:3.8rem;margin:2px 0 0}
+#face{font-size:3.4rem}
+input{padding:20px;border-radius:20px;margin-bottom:12px;border-color:#8a2fd044}
+.row{gap:14px}
+.big{font-size:3.4rem;padding:22px;border-radius:24px}
+.big::after{display:block;font-size:1rem}
+#minus::after{content:"Spent"}#plus::after{content:"Got money"}
+#msg{color:var(--mute);text-align:center;margin-top:16px}
+.link{align-self:center}
+#list:empty::after{content:"🪙\A No transactions yet. Suspiciously responsible.";white-space:pre-line;display:block;text-align:center;color:var(--mute);padding:28px 20px;border:2px dashed #8a2fd066;border-radius:24px;font-size:1.05rem;line-height:2}
+li{padding:16px}
+</style>
+<script>
+(()=>{
+const fit=()=>{const touch=matchMedia('(pointer:coarse)').matches,w=innerWidth;
+document.querySelector('main').style.zoom=touch&&w>500&&innerHeight>w?w/400:1};
+addEventListener('resize',fit);fit();
+})();
+</script>
 </body>
 </html>
