@@ -292,5 +292,32 @@ function show(list){
 document.getElementById('undo').addEventListener('click',()=>{n=log.length;hide()});
 })();
 </script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+.wallet{background:radial-gradient(circle at 15% 10%,#ff8fd8aa,transparent 45%),radial-gradient(circle at 95% 20%,#46e0ffaa,transparent 45%),radial-gradient(circle at 70% 110%,#ffb347aa,transparent 50%),linear-gradient(135deg,#2b1a78,#6a2bbf)!important;background-size:160% 160%!important;box-shadow:0 18px 36px -14px #6a2bbf!important;border:1px solid #fff5;transition:box-shadow .5s}
+.wallet::before{content:"";position:absolute;left:24px;top:24px;width:48px;height:36px;border-radius:8px;background:linear-gradient(135deg,#ffe9a3,#c99a2e);box-shadow:inset 0 0 0 7px #0001}
+.wallet h1{text-shadow:0 3px 14px #0006}
+.wallet.good{background:linear-gradient(135deg,#065f33,#19b862)!important;box-shadow:0 0 40px #19d46e!important}
+.wallet.bad{background:linear-gradient(135deg,#7a0a1d,#e3294a)!important;box-shadow:0 0 40px #ff3355!important}
+#roast div{display:flex;flex-direction:column;padding:12px;border-radius:12px;background:#000;border:3px solid #fff;box-shadow:0 20px 50px #000c;color:#fff}
+#roast b,#roast span{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.2;letter-spacing:.5px}
+#roast b{font-size:2.4rem;margin:4px 0 10px}
+#roast i{font-size:8rem;padding:22px 0;background:repeating-conic-gradient(#ffd21f 0 10deg,#ff8a1f 0 20deg);filter:saturate(1.3)}
+#roast i{order:0}#roast span{font-size:1.6rem;margin:12px 0 4px}
+</style>
+<script>
+(()=>{
+const card=document.querySelector('.wallet');
+let n=log.length,t;
+['minus','plus'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+  if(log.length<=n)return;
+  n=log.length;
+  card.classList.remove('good','bad');
+  card.classList.add(log[n-1].p>0?'good':'bad');
+  clearTimeout(t);t=setTimeout(()=>card.classList.remove('good','bad'),2500);
+}));
+document.getElementById('undo').addEventListener('click',()=>{n=log.length;card.classList.remove('good','bad','broke')});
+})();
+</script>
 </body>
 </html>
